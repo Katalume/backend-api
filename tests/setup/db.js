@@ -11,7 +11,8 @@ beforeAll(async () => {
   mem = await MongoMemoryServer.create({
     instance: { launchTimeout: 30_000 },
   });
-    await mongoose.connect(mem.getUri());
+  // Jest runs tests in a VM. Supply the native OS adapter without a dynamic import.
+  await mongoose.connect(mem.getUri(), { runtimeAdapters: { os: require("node:os") } });
 });
 
 afterEach(async () => {
